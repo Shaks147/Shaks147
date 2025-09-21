@@ -15,7 +15,8 @@ const Projects = () => {
       technologies: ['React', 'Tailwind CSS', 'JavaScript', 'RESTful APIs'],
       demoUrl: '#',
       codeUrl: 'https://github.com/sayeed-akhtar',
-      isPremier: true
+      isPremier: true,
+      imageUrl: 'https://images.unsplash.com/photo-1604872412583-53667c1a6fcf?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHwyfHxjb2xsZWdlJTIwd2Vic2l0ZXxlbnwwfHx8fDE3NTg0MzUwNzZ8MA&ixlib=rb-4.1.0&q=85'
     },
     {
       id: 2,
@@ -30,7 +31,8 @@ const Projects = () => {
       technologies: ['Power BI', 'Excel', 'Data Analysis'],
       demoUrl: '#',
       codeUrl: null,
-      isPremier: false
+      isPremier: false,
+      imageUrl: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2Mzl8MHwxfHNlYXJjaHwxfHxkYXRhJTIwZGFzaGJvYXJkfGVufDB8fHx8MTc1ODQzNTA4MXww&ixlib=rb-4.1.0&q=85'
     }
   ];
 
