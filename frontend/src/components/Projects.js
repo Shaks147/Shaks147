@@ -76,23 +76,84 @@ const Projects = () => {
           marginBottom: '64px'
         }}>
           {projects.map((project) => (
-            <div key={project.id} className="card" style={{ padding: '48px' }}>
+            <div key={project.id} className="card" style={{ 
+              padding: '0',
+              overflow: 'hidden'
+            }}>
               <div style={{ 
                 display: 'grid',
                 gridTemplateColumns: 'repeat(auto-fit, minmax(400px, 1fr))',
-                gap: '48px',
-                alignItems: 'start'
+                alignItems: 'stretch'
               }}>
-                <div>
+                {/* Project Image Section */}
+                <div style={{ 
+                  position: 'relative',
+                  minHeight: '300px',
+                  overflow: 'hidden'
+                }}>
+                  <img
+                    src={project.imageUrl}
+                    alt={project.title}
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      transition: 'transform 0.3s ease'
+                    }}
+                    onMouseEnter={(e) => {
+                      e.target.style.transform = 'scale(1.05)';
+                    }}
+                    onMouseLeave={(e) => {
+                      e.target.style.transform = 'scale(1)';
+                    }}
+                  />
+                  <div style={{
+                    position: 'absolute',
+                    inset: 0,
+                    background: 'linear-gradient(135deg, rgba(37, 99, 235, 0.8) 0%, rgba(59, 130, 246, 0.6) 100%)',
+                    opacity: 0,
+                    transition: 'opacity 0.3s ease',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center'
+                  }}
+                  onMouseEnter={(e) => {
+                    e.target.style.opacity = '1';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.target.style.opacity = '0';
+                  }}>
+                    <div style={{
+                      color: 'white',
+                      fontSize: '18px',
+                      fontWeight: '600',
+                      textAlign: 'center'
+                    }}>
+                      View Project Details
+                    </div>
+                  </div>
+                  
                   {project.isPremier && (
-                    <div className="label-small" style={{ 
-                      color: 'var(--accent-primary)',
-                      marginBottom: '16px'
+                    <div style={{
+                      position: 'absolute',
+                      top: '16px',
+                      left: '16px',
+                      background: 'var(--accent-primary)',
+                      color: 'white',
+                      padding: '6px 12px',
+                      borderRadius: '20px',
+                      fontSize: '12px',
+                      fontWeight: '600',
+                      textTransform: 'uppercase',
+                      letterSpacing: '0.05em'
                     }}>
                       Premier Project
                     </div>
                   )}
-                  
+                </div>
+                
+                {/* Project Content Section */}
+                <div style={{ padding: '48px' }}>
                   <h3 className="text-regular" style={{ marginBottom: '16px' }}>
                     {project.title}
                   </h3>
@@ -131,9 +192,7 @@ const Projects = () => {
                       ))}
                     </div>
                   </div>
-                </div>
-                
-                <div>
+                  
                   <div className="label-small" style={{ 
                     marginBottom: '12px',
                     color: 'var(--accent-primary)'
@@ -151,8 +210,10 @@ const Projects = () => {
                       <span key={index} className="card" style={{ 
                         padding: '6px 12px',
                         fontSize: '12px',
-                        background: 'var(--color-background)',
-                        border: '1px solid var(--border-light)'
+                        background: 'var(--accent-light)',
+                        border: '1px solid var(--accent-primary)',
+                        color: 'var(--accent-primary)',
+                        borderRadius: '20px'
                       }}>
                         {tech}
                       </span>
@@ -175,7 +236,7 @@ const Projects = () => {
                         className="btn-primary"
                         onClick={() => handleProjectAction('code', project)}
                       >
-                        Code
+                        View Code
                       </button>
                     )}
                     {!project.codeUrl && (
